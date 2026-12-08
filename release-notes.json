@@ -1,15 +1,13 @@
 {
   "schemaVersion": 1,
-  "releaseId": "skills-2026-11-27.1",
-  "title": "Shared Brand Kits, company Cloud images, concurrent media batches, and Ads guidance",
-  "summary": "Create and update shared brand facts from websites or supplied materials, reuse personal files across clients, submit independent image and video work concurrently, and route paid-creative discovery directly through Facebook Research.",
+  "releaseId": "skills-2026-12-08.1",
+  "title": "PostPlus Skills v2.0: Ad Creative Search, Pattern Analytics, Team Brand Context, and Unified Media Generation",
+  "summary": "Focused 4-skill public surface pairing PostPlus Ad Library visual search and quantitative pattern analytics with shared team Brand Kits and unified image/Seedance 2.5 media generation.",
   "highlights": [
-    "Organize website and supplied brand materials with one evidence-based analysis guide, preserving sourced facts, qualified analysis and unrelated human edits.",
-    "Save Brand Kit updates for immediate use across Web, CLI and MCP, including custom chapters and the current revision.",
-    "Browse, search and organize personal uploads, generated files and imported assets through the shared library; recover saved outputs without generating again.",
-    "Use Nano Banana 2.1 by default for unspecified image requests, with Nano Banana 2 Lite and Nano Banana 2 also available for generation and reference edits.",
-    "Prepare the complete requested media batch and submit independent image or video jobs concurrently, preserving original task identities and recovery.",
-    "Continue supported social account work through the existing seven connected social channels; public X research remains available through its dedicated research skill.",
-    "Route paid-creative discovery directly through the facebook-research skill without a fixed first-pass Meta ad sample."
+    "Introduced ad-creative-search for natural-language hybrid visual ad search, MUST-chip inspection and relaxation, visual/style/product similarity matching, and 145-field ad + landing-page detail inspection.",
+    "Introduced ad-pattern-analyst enforcing two-phase SQL pattern aggregation (media mix, survival buckets, launch velocity, winner lift) grounded with 6-12 representative ad samples.",
+    "Focused brand-context on shared team Brand Kit workflows across Web, CLI (`postplus brand`), and MCP (`brand_context`) with official website extraction and revision-safe updates.",
+    "Consolidated image generation (19 endpoints) and Seedance 2.5 video batching (6 modes) into media-generation with explicit Top-Up credit guidance and non-duplicate operation recovery.",
+    "Retired 24 legacy single-channel, social-scraper, transcription, and template skills to keep the active public skill surface fast and deterministic."
   ]
 }

@@ -1,31 +1,27 @@
 {
   "schemaVersion": 2,
-  "releaseId": "skills-2026-11-27.1",
+  "releaseId": "skills-2026-12-08.1",
   "productBrief": {
     "schemaVersion": 1,
     "paragraphs": [
-      "PostPlus helps your AI agent handle marketing work, from market research and content creation to social publishing and advertising management.",
-      "Research markets and audiences: explore popular content, competitors, and audience interests on TikTok, Instagram, Facebook, and YouTube to find the right marketing direction.",
-      "Create marketing content: write social posts and ad copy, and generate images and video for different platforms.",
-      "Connect social accounts: connect Instagram, Facebook, YouTube, and TikTok accounts to prepare content and, after your approval, carry out supported publishing, scheduling, or engagement actions.",
-      "Connect advertising accounts: connect Meta Ads, Google Ads, and other supported ad platforms to plan campaigns, analyze performance, and carry out supported campaign launches and adjustments after your approval.",
-      "Explore 28 advertising strategy templates for performance monitoring, budget adjustments, stop loss, and creative testing at https://postplus.io/ad-strategy. Choose a strategy and copy its prompt to your agent to adapt it to your goals and account.",
-      "Tell your agent what you want to promote and who you want to reach, and it will help you choose where to start. Available actions depend on platform support and account permissions. TikTok account connections are currently available only to invited test users."
+      "PostPlus helps your AI agent research winning Meta ads, organize shared team Brand Kits, and generate high-converting images and videos.",
+      "Search and analyze winning ads: run natural-language hybrid visual searches across the PostPlus Ad Library, inspect 145-field creative classifications and L1 landing pages, match visually similar creatives, and quantify category or brand survival and winner lift.",
+      "Maintain shared team Brand Kits: extract official website evidence, separate confirmed facts from reasoned analysis, and keep voice, visual identity, and product context synchronized across Web, CLI, and MCP.",
+      "Generate ad images and Seedance 2.5 video batches: turn validated creative insights and role-bound references into new image variants and multi-hook video batches using standalone Top-Up credits.",
+      "Tell your agent what you want to research or produce, and it will select the matching skill and guide the workflow."
     ]
   },
   "releaseNotes": {
     "schemaVersion": 1,
-    "releaseId": "skills-2026-11-27.1",
-    "title": "Shared Brand Kits, company Cloud images, concurrent media batches, and Ads guidance",
-    "summary": "Create and update shared brand facts from websites or supplied materials, reuse personal files across clients, submit independent image and video work concurrently, and route paid-creative discovery directly through Facebook Research.",
+    "releaseId": "skills-2026-12-08.1",
+    "title": "PostPlus Skills v2.0: Ad Creative Search, Pattern Analytics, Team Brand Context, and Unified Media Generation",
+    "summary": "Focused 4-skill public surface pairing PostPlus Ad Library visual search and quantitative pattern analytics with shared team Brand Kits and unified image/Seedance 2.5 media generation.",
     "highlights": [
-      "Organize website and supplied brand materials with one evidence-based analysis guide, preserving sourced facts, qualified analysis and unrelated human edits.",
-      "Save Brand Kit updates for immediate use across Web, CLI and MCP, including custom chapters and the current revision.",
-      "Browse, search and organize personal uploads, generated files and imported assets through the shared library; recover saved outputs without generating again.",
-      "Use Nano Banana 2.1 by default for unspecified image requests, with Nano Banana 2 Lite and Nano Banana 2 also available for generation and reference edits.",
-      "Prepare the complete requested media batch and submit independent image or video jobs concurrently, preserving original task identities and recovery.",
-      "Continue supported social account work through the existing seven connected social channels; public X research remains available through its dedicated research skill.",
-      "Route paid-creative discovery directly through the facebook-research skill without a fixed first-pass Meta ad sample."
+      "Introduced ad-creative-search for natural-language hybrid visual ad search, MUST-chip inspection and relaxation, visual/style/product similarity matching, and 145-field ad + landing-page detail inspection.",
+      "Introduced ad-pattern-analyst enforcing two-phase SQL pattern aggregation (media mix, survival buckets, launch velocity, winner lift) grounded with 6-12 representative ad samples.",
+      "Focused brand-context on shared team Brand Kit workflows across Web, CLI (`postplus brand`), and MCP (`brand_context`) with official website extraction and revision-safe updates.",
+      "Consolidated image generation (19 endpoints) and Seedance 2.5 video batching (6 modes) into media-generation with explicit Top-Up credit guidance and non-duplicate operation recovery.",
+      "Retired 24 legacy single-channel, social-scraper, transcription, and template skills to keep the active public skill surface fast and deterministic."
     ]
   },
   "source": "PostPlusAI/postplus-skills",
@@ -36,17 +32,8 @@
     "analyze": {
       "title": "Analyze and develop briefs"
     },
-    "advertise": {
-      "title": "Plan, create, and manage ads"
-    },
     "generate": {
       "title": "Generate images and video"
-    },
-    "transcribe": {
-      "title": "Transcribe and create subtitles"
-    },
-    "publish": {
-      "title": "Prepare and publish"
     },
     "workspace": {
       "title": "Supporting project workspace"
@@ -54,145 +41,78 @@
   },
   "skills": [
     {
-      "familyId": "ads",
-      "familyName": "Paid Advertising",
-      "name": "ads",
-      "description": "Plan paid campaigns, research ad angles, write ad copy, report and diagnose account performance, check conversion tracking, and carry out supported account changes within the user's authorization.",
-      "category": "advertise",
-      "example": "Review last week's Google and Meta ad results, explain the next tests, and prepare an account change for my approval.",
-      "path": "skills/60-ads/ads/SKILL.md",
+      "familyId": "ad-library",
+      "familyName": "Ad Library",
+      "name": "ad-creative-search",
+      "description": "Search PostPlus Ad Library with natural-language visual queries, inspect and relax MUST chips, find visually or product-similar ads, and read 145-field creative insights and landing pages.",
+      "category": "research",
+      "example": "Find active physical-goods video ads running 30+ days with a question hook, then show visually similar creatives.",
+      "path": "skills/20-research/ad-creative-search/SKILL.md",
+      "status": "released",
+      "supportedModels": []
+    },
+    {
+      "familyId": "ad-library",
+      "familyName": "Ad Library",
+      "name": "ad-pattern-analyst",
+      "description": "Quantify ad-market patterns using aggregated PostPlus analytics (media mix, survival, launch velocity, and winner lift), then validate every insight with concrete ad samples.",
+      "category": "analyze",
+      "example": "Analyze what creative hooks, formats, and offers outperform in the skincare category, backed by real ad examples.",
+      "path": "skills/20-research/ad-pattern-analyst/SKILL.md",
+      "status": "released",
+      "supportedModels": []
+    },
+    {
+      "familyId": "workspace-publishing",
+      "familyName": "Workspace, Publishing, and Meta",
+      "name": "brand-context",
+      "description": "Maintain shared team Brand Kits from official websites or supplied materials, and reuse verified brand facts, voice, visual identity, and audience context across PostPlus.",
+      "category": "workspace",
+      "example": "Set up our team Brand Kit from its official website and reuse the same brand facts and visual identity.",
+      "path": "skills/00-shared/brand-context/SKILL.md",
       "status": "released",
       "supportedModels": []
     },
     {
       "familyId": "media-production",
       "familyName": "Media and Creative Production",
-      "name": "audio-transcription",
-      "description": "Transcribe local or remote audio into text and timestamps. Convert an existing timed transcript locally into SRT or ASS without another transcription job.",
-      "category": "transcribe",
-      "example": "Transcribe this interview audio and give me an SRT subtitle file.",
-      "path": "skills/40-creative/audio-transcription/SKILL.md",
+      "name": "media-generation",
+      "description": "Generate and edit marketing images across 19 endpoints and produce single or batched Seedance 2.5 videos across 6 modes with role-bound references, Top-Up credit checks, and preview recovery.",
+      "category": "generate",
+      "example": "Generate three ad image variants from this product photo and a 15-second Seedance 2.5 video batch.",
+      "path": "skills/40-creative/media-generation/SKILL.md",
       "status": "released",
       "supportedModels": [
         {
-          "key": "transcription",
-          "name": "Whisper",
+          "key": "video-seedance-2-5-edit",
+          "name": "Doubao Seedance 2.5",
           "source": "endpointKey"
-        }
-      ],
-      "requirements": {
-        "capabilities": [
-          "media"
-        ],
-        "endpointKeys": [
-          "transcription"
-        ]
-      }
-    },
-    {
-      "familyId": "media-production",
-      "familyName": "Media and Creative Production",
-      "name": "before-after-ad",
-      "description": "Design or review before-and-after ads with matched comparisons, approved transformation evidence, and a clear product role. Produce a grounded shot script.",
-      "category": "advertise",
-      "example": "Create a before-and-after ad using these approved product results.",
-      "path": "skills/40-creative/before-after-ad/SKILL.md",
-      "status": "released",
-      "supportedModels": []
-    },
-    {
-      "familyId": "media-production",
-      "familyName": "Media and Creative Production",
-      "name": "benchmark-to-brief",
-      "description": "Turn existing benchmark reports, pattern tables, or audience evidence into grounded campaign briefs, concepts, hooks, and test plans.",
-      "category": "analyze",
-      "example": "Turn this competitor research into a campaign brief and three testable concepts.",
-      "path": "skills/40-creative/benchmark-to-brief/SKILL.md",
-      "status": "released",
-      "supportedModels": []
-    },
-    {
-      "familyId": "channel-messaging",
-      "familyName": "Channel Messaging",
-      "name": "channel-messaging",
-      "description": "Draft or act in a specified Discord, Slack, or WhatsApp Business conversation, including supported sends, Slack file shares or edits, and follow-up verification.",
-      "category": "publish",
-      "example": "Reply in this Slack thread, or prepare a WhatsApp reply for the named customer.",
-      "path": "skills/50-publishing/channel-messaging/SKILL.md",
-      "status": "released",
-      "supportedModels": []
-    },
-    {
-      "familyId": "media-production",
-      "familyName": "Media and Creative Production",
-      "name": "educational-ad",
-      "description": "Design or review educational and explainer ads that answer a viewer question with clear reasoning, visual evidence, and an earned product introduction.",
-      "category": "advertise",
-      "example": "Explain this customer problem in an educational ad for our product.",
-      "path": "skills/40-creative/educational-ad/SKILL.md",
-      "status": "released",
-      "supportedModels": []
-    },
-    {
-      "familyId": "platform-research",
-      "familyName": "LinkedIn, Facebook, and YouTube",
-      "name": "facebook-research",
-      "description": "Research public Facebook pages, groups, posts, reels, comments, ads, events, marketplace listings, and profiles for audience or competitor evidence.",
-      "category": "research",
-      "example": "Compare the public posts and comments on these competitor Facebook pages.",
-      "path": "skills/20-research/facebook-research/SKILL.md",
-      "status": "released",
-      "supportedModels": [],
-      "requirements": {
-        "capabilities": [
-          "research"
-        ],
-        "routeKeys": [
-          "facebook-ads-library",
-          "facebook-comments",
-          "facebook-events",
-          "facebook-group-posts",
-          "facebook-groups",
-          "facebook-marketplace",
-          "facebook-pages",
-          "facebook-post-by-url",
-          "facebook-posts",
-          "facebook-profile-posts",
-          "facebook-reels",
-          "facebook-search",
-          "web-search"
-        ]
-      }
-    },
-    {
-      "familyId": "marketplace-sourcing",
-      "familyName": "Marketplace, Sourcing, and Growth",
-      "name": "google-trends-research",
-      "description": "Research Google Trends keyword momentum, regional interest, and related queries. Use search-interest evidence without treating it as sales or total demand.",
-      "category": "research",
-      "example": "Compare search interest in these product ideas across two markets.",
-      "path": "skills/20-research/google-trends-research/SKILL.md",
-      "status": "released",
-      "supportedModels": [],
-      "requirements": {
-        "capabilities": [
-          "research"
-        ],
-        "routeKeys": [
-          "google-trends-fast"
-        ]
-      }
-    },
-    {
-      "familyId": "media-production",
-      "familyName": "Media and Creative Production",
-      "name": "image-batch-runner",
-      "description": "Execute ready image briefs and edits, including product or persona images and batch variants. Use resolved references and return image assets with saved run results.",
-      "category": "generate",
-      "example": "Generate these approved image variants using the supplied references.",
-      "path": "skills/40-creative/image-batch-runner/SKILL.md",
-      "status": "released",
-      "supportedModels": [
+        },
+        {
+          "key": "video-seedance-2-5-extend",
+          "name": "Doubao Seedance 2.5",
+          "source": "endpointKey"
+        },
+        {
+          "key": "video-seedance-2-5-first-frame",
+          "name": "Doubao Seedance 2.5",
+          "source": "endpointKey"
+        },
+        {
+          "key": "video-seedance-2-5-first-last-frame",
+          "name": "Doubao Seedance 2.5",
+          "source": "endpointKey"
+        },
+        {
+          "key": "video-seedance-2-5-reference",
+          "name": "Doubao Seedance 2.5",
+          "source": "endpointKey"
+        },
+        {
+          "key": "video-seedance-2-5-text",
+          "name": "Doubao Seedance 2.5",
+          "source": "endpointKey"
+        },
         {
           "key": "image-nano-banana-2-edit",
           "name": "Nano Banana 2",
@@ -312,352 +232,13 @@
           "image-seedream-v5-lite-edit",
           "image-seedream-v5-lite-edit-sequential",
           "image-seedream-v5-lite-sequential",
-          "image-seedream-v5-lite-text"
-        ]
-      }
-    },
-    {
-      "familyId": "routing-contracts",
-      "familyName": "Routing & Contracts",
-      "name": "image-generation",
-      "description": "Plan image creation or edits from prompts, products, or references. Resolve task type, model, and reference rules before handing ready requests to image-batch-runner.",
-      "category": "generate",
-      "example": "Plan three product images using these photos and our launch brief.",
-      "path": "skills/10-routing/image-generation/SKILL.md",
-      "status": "released",
-      "supportedModels": []
-    },
-    {
-      "familyId": "instagram",
-      "familyName": "Instagram",
-      "name": "instagram-research",
-      "description": "Research public Instagram accounts, posts, Reels, comments, hashtags, and creators for audits, benchmarks, audience voice, or collaboration shortlists.",
-      "category": "research",
-      "example": "Find Instagram creators whose recent posts fit this product.",
-      "path": "skills/20-research/instagram-research/SKILL.md",
-      "status": "released",
-      "supportedModels": [],
-      "requirements": {
-        "capabilities": [
-          "research"
-        ],
-        "routeKeys": [
-          "instagram-comments",
-          "instagram-email-search",
-          "instagram-hashtags",
-          "instagram-posts",
-          "instagram-profiles",
-          "instagram-search"
-        ]
-      }
-    },
-    {
-      "familyId": "media-production",
-      "familyName": "Media and Creative Production",
-      "name": "lifestyle-ad",
-      "description": "Design lifestyle ads where product capability supports a desirable human state. Produce or review shot scripts with grounded product behavior and subtle proof.",
-      "category": "advertise",
-      "example": "Turn these product features into a calm, aspirational lifestyle ad.",
-      "path": "skills/40-creative/lifestyle-ad/SKILL.md",
-      "status": "released",
-      "supportedModels": []
-    },
-    {
-      "familyId": "measurement",
-      "familyName": "Website and Search Measurement",
-      "name": "measurement",
-      "description": "Investigate GA4 and Search Console results, reconcile marketing data, and diagnose or repair confirmed website conversion-tracking defects when authorized editing is available. Use Ads for campaign goals and event imports, and seo-geo for search content and indexing improvements.",
-      "category": "analyze",
-      "example": "Explain the change in organic search clicks and compare it with GA4 sessions for the same site.",
-      "path": "skills/30-measurement/measurement/SKILL.md",
-      "status": "released",
-      "supportedModels": []
-    },
-    {
-      "familyId": "media-production",
-      "familyName": "Media and Creative Production",
-      "name": "media-analysis",
-      "description": "Analyze videos, images, or carousels. Start videos with local contact sheets, refine visual details locally, and use cloud analysis only for important speech that subtitles cannot establish.",
-      "category": "analyze",
-      "example": "Explain what happens in this video and show the frames supporting your analysis.",
-      "path": "skills/40-creative/media-analysis/SKILL.md",
-      "status": "released",
-      "supportedModels": [
-        {
-          "key": "video-analysis",
-          "name": "Gemini 3.8 Flash",
-          "source": "modelKey"
-        }
-      ],
-      "requirements": {
-        "capabilities": [
-          "media"
-        ],
-        "localDependencies": [
-          "ffmpeg",
-          "ffprobe"
-        ],
-        "modelKeys": [
-          "video-analysis"
-        ]
-      }
-    },
-    {
-      "familyId": "pinterest",
-      "familyName": "Pinterest",
-      "name": "pinterest-search",
-      "description": "Find public Pinterest images from a keyword for moodboards and visual inspiration. Return usable image links, source pins, and titles.",
-      "category": "research",
-      "example": "Find minimalist kitchen images for a moodboard, with source links.",
-      "path": "skills/20-research/pinterest-search/SKILL.md",
-      "status": "released",
-      "supportedModels": [],
-      "requirements": {
-        "capabilities": [
-          "research"
-        ],
-        "routeKeys": [
-          "pinterest-search"
-        ]
-      }
-    },
-    {
-      "familyId": "workspace-publishing",
-      "familyName": "Workspace, Publishing, and Meta",
-      "name": "postplus-workspace",
-      "description": "Establish reusable brand facts from an official website, use the shared PostPlus brand and file library, and maintain optional local project context. Keep saved brand facts and research separate.",
-      "category": "workspace",
-      "example": "Set up our brand from its official website and reuse the same adopted facts and saved files.",
-      "path": "skills/00-shared/postplus-workspace/SKILL.md",
-      "status": "released",
-      "supportedModels": [],
-      "requirements": {
-        "localDependencies": [
-          "python3"
-        ]
-      }
-    },
-    {
-      "familyId": "reddit",
-      "familyName": "Reddit",
-      "name": "reddit-search",
-      "description": "Research public Reddit posts, comments, communities, and explicitly requested profiles for pain points, product opinions, and discussion evidence.",
-      "category": "research",
-      "example": "Find the problems people discuss about portable coffee makers on Reddit.",
-      "path": "skills/20-research/reddit-search/SKILL.md",
-      "status": "released",
-      "supportedModels": [],
-      "requirements": {
-        "capabilities": [
-          "research"
-        ],
-        "routeKeys": [
-          "reddit-post-comments",
-          "reddit-search",
-          "reddit-subreddit-posts",
-          "reddit-user-activity"
-        ]
-      }
-    },
-    {
-      "familyId": "routing-contracts",
-      "familyName": "Routing & Contracts",
-      "name": "reference-decode",
-      "description": "Turn reference videos, frames, or contact sheets into reusable hook and visual rules for new creative prompts, with clear imitation boundaries.",
-      "category": "analyze",
-      "example": "Extract reusable visual and hook rules from these reference frames.",
-      "path": "skills/10-routing/reference-decode/SKILL.md",
-      "status": "released",
-      "supportedModels": []
-    },
-    {
-      "familyId": "measurement",
-      "familyName": "Website and Search Measurement",
-      "name": "seo-geo",
-      "description": "Diagnose organic search and AI answer visibility, prioritize content, and repair confirmed website issues through available authorized tools. Use for SEO, AI citations and answer accuracy; use Ads for paid changes and Measurement for event tracking.",
-      "category": "analyze",
-      "example": "Find search content opportunities, repair confirmed website SEO issues, and check whether AI answers accurately recommend our product.",
-      "path": "skills/30-measurement/seo-geo/SKILL.md",
-      "status": "released",
-      "supportedModels": []
-    },
-    {
-      "familyId": "social",
-      "familyName": "Organic Social",
-      "name": "social",
-      "description": "Plan and improve organic social content, study public conversations, and draft, publish, schedule, reply, or manage content through the user's connected social accounts when authorized.",
-      "category": "publish",
-      "example": "Adapt this launch for Facebook, Instagram, and TikTok, then show me the posts and destinations for approval.",
-      "path": "skills/50-publishing/social/SKILL.md",
-      "status": "released",
-      "supportedModels": []
-    },
-    {
-      "familyId": "media-production",
-      "familyName": "Media and Creative Production",
-      "name": "street-interview",
-      "description": "Adapt user-supplied street-interview reference videos to new products and people. Deliver detailed shot scripts or complete AI videos, including blind tests, problem-to-replacement interviews, and playful street challenges.",
-      "category": "advertise",
-      "example": "Adapt this street-interview reference into a shot script for our product, preserving the full exchange.",
-      "path": "skills/40-creative/street-interview/SKILL.md",
-      "status": "released",
-      "supportedModels": []
-    },
-    {
-      "familyId": "tiktok",
-      "familyName": "TikTok",
-      "name": "tiktok-research",
-      "description": "Research public TikTok videos, comments, creators, profiles, related videos, and paid ad examples for audience evidence and creative benchmarks.",
-      "category": "research",
-      "example": "Find TikTok product demos and the questions viewers ask in their comments.",
-      "path": "skills/20-research/tiktok-research/SKILL.md",
-      "status": "released",
-      "supportedModels": [],
-      "requirements": {
-        "capabilities": [
-          "research"
-        ],
-        "routeKeys": [
-          "tiktok-ads-top",
-          "tiktok-comments",
-          "tiktok-profiles",
-          "tiktok-related-videos",
-          "tiktok-users",
-          "tiktok-videos"
-        ]
-      }
-    },
-    {
-      "familyId": "media-production",
-      "familyName": "Media and Creative Production",
-      "name": "ugc-ad",
-      "description": "Design or review creator-led product ads, testimonials, demos, tutorials, unboxings, or POV concepts with believable interaction and approved proof.",
-      "category": "advertise",
-      "example": "Write a natural creator-led product demo based on this brief.",
-      "path": "skills/40-creative/ugc-ad/SKILL.md",
-      "status": "released",
-      "supportedModels": []
-    },
-    {
-      "familyId": "media-production",
-      "familyName": "Media and Creative Production",
-      "name": "video-batch-runner",
-      "description": "Generate videos from briefs, prompts, images, audio, or reference clips. Choose a Seedance 2.5 generation mode, submit one or many clips, resume runs, and download results.",
-      "category": "generate",
-      "example": "Generate a short video from this approved script and reference image.",
-      "path": "skills/40-creative/video-batch-runner/SKILL.md",
-      "status": "released",
-      "supportedModels": [
-        {
-          "key": "video-seedance-2-5-edit",
-          "name": "Doubao Seedance 2.5",
-          "source": "endpointKey"
-        },
-        {
-          "key": "video-seedance-2-5-extend",
-          "name": "Doubao Seedance 2.5",
-          "source": "endpointKey"
-        },
-        {
-          "key": "video-seedance-2-5-first-frame",
-          "name": "Doubao Seedance 2.5",
-          "source": "endpointKey"
-        },
-        {
-          "key": "video-seedance-2-5-first-last-frame",
-          "name": "Doubao Seedance 2.5",
-          "source": "endpointKey"
-        },
-        {
-          "key": "video-seedance-2-5-reference",
-          "name": "Doubao Seedance 2.5",
-          "source": "endpointKey"
-        },
-        {
-          "key": "video-seedance-2-5-text",
-          "name": "Doubao Seedance 2.5",
-          "source": "endpointKey"
-        }
-      ],
-      "requirements": {
-        "capabilities": [
-          "media"
-        ],
-        "endpointKeys": [
+          "image-seedream-v5-lite-text",
           "video-seedance-2-5-edit",
           "video-seedance-2-5-extend",
           "video-seedance-2-5-first-frame",
           "video-seedance-2-5-first-last-frame",
           "video-seedance-2-5-reference",
           "video-seedance-2-5-text"
-        ]
-      }
-    },
-    {
-      "familyId": "media-production",
-      "familyName": "Media and Creative Production",
-      "name": "video-transcription",
-      "description": "Transcribe speech in local or remote videos with timestamps. Convert existing timed transcripts locally into SRT or ASS; use media-analysis for visual understanding.",
-      "category": "transcribe",
-      "example": "Create a timed transcript and subtitles for this video.",
-      "path": "skills/40-creative/video-transcription/SKILL.md",
-      "status": "released",
-      "supportedModels": [
-        {
-          "key": "transcription-video",
-          "name": "Whisper With Video",
-          "source": "endpointKey"
-        }
-      ],
-      "requirements": {
-        "capabilities": [
-          "media"
-        ],
-        "endpointKeys": [
-          "transcription-video"
-        ]
-      }
-    },
-    {
-      "familyId": "x",
-      "familyName": "X",
-      "name": "x-research",
-      "description": "Research public X posts, threads, replies, and accounts for audience language, creator discovery, competitor benchmarks, and campaign evidence.",
-      "category": "research",
-      "example": "Find X discussions and replies about this product category.",
-      "path": "skills/20-research/x-research/SKILL.md",
-      "status": "released",
-      "supportedModels": [],
-      "requirements": {
-        "capabilities": [
-          "research"
-        ],
-        "routeKeys": [
-          "x-posts",
-          "x-profiles",
-          "x-user-search"
-        ]
-      }
-    },
-    {
-      "familyId": "platform-research",
-      "familyName": "LinkedIn, Facebook, and YouTube",
-      "name": "youtube-research",
-      "description": "Research public YouTube channels, video metrics, and comment samples; obtain downloadable video records when requested. Use for content and audience evidence.",
-      "category": "research",
-      "example": "Summarize this YouTube channel and the questions in its video comments.",
-      "path": "skills/20-research/youtube-research/SKILL.md",
-      "status": "released",
-      "supportedModels": [],
-      "requirements": {
-        "capabilities": [
-          "research"
-        ],
-        "routeKeys": [
-          "youtube-channel-summary",
-          "youtube-comments",
-          "youtube-video-download",
-          "youtube-videos"
         ]
       }
     }

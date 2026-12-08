@@ -13,10 +13,10 @@ prompt and request.
 
 Typical routes:
 
-| Task | Optional preparation | Runner |
+| Task | Optional preparation | Skill |
 | --- | --- | --- |
-| Image generation/edit | `image-generation` or `reference-decode` when useful | `image-batch-runner` |
-| Video from prompt, frames, references, audio, or motion | ad-format skill or `reference-decode` when useful | `video-batch-runner` |
+| Image generation/edit | `brand-context` or `ad-creative-search` when useful | `media-generation` |
+| Video from prompt, frames, references, audio, or motion | `brand-context`, `ad-creative-search`, or `ad-pattern-analyst` when useful | `media-generation` |
 
 Use current PostPlus schema for endpoint availability, media cardinality, field
 names, enums, and defaults. Omit a reference whose intended influence is unclear;

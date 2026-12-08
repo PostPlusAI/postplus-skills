@@ -168,7 +168,7 @@ for (const markdownFile of markdownFiles) {
   }
   const hostedCommandRules = [
     {
-      command: /\bpostplus media (?:create|transcribe|analyze)\b/u,
+      command: /\bpostplus media (?:generate-image|generate-video)\b/u,
       schema: /\bpostplus media schema\b/,
       message: "uses a hosted media verb without the public schema discovery command.",
     },
